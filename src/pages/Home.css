@@ -1,0 +1,860 @@
+/* ==================== UTILITIES & THEME ==================== */
+:root {
+    --color-red: #ff2222;
+    --color-red-glow: rgba(255, 34, 34, 0.4);
+    --color-dark-red: #1a0000;
+    --color-black: #000000;
+    --color-dark: #0a0a0a;
+    --font-body: 'Inter', sans-serif;
+}
+
+.text-red {
+    color: var(--color-red);
+}
+
+.bg-dark-red {
+    background: var(--color-dark-red);
+}
+
+.bg-black {
+    background: var(--color-black);
+}
+
+.bg-dark {
+    background: var(--color-dark);
+}
+
+.glow-text {
+    text-shadow: 0 0 20px var(--color-red-glow);
+}
+
+.cine-text {
+    letter-spacing: -0.02em;
+    font-weight: 800;
+}
+
+.glass-red {
+    background: rgba(255, 34, 34, 0.05);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 34, 34, 0.1);
+}
+
+.glass-red-glow {
+    background: rgba(255, 34, 34, 0.08);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 34, 34, 0.2);
+    box-shadow: 0 0 50px rgba(255, 34, 34, 0.1);
+}
+
+.glass-card {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 4rem;
+    border-radius: 20px;
+}
+
+.accent-line {
+    width: 80px;
+    height: 4px;
+    background: var(--color-red);
+    margin-top: 1.5rem;
+}
+
+.btn-red {
+    background: var(--color-red);
+    color: white;
+    font-weight: 900;
+    padding: 1rem 2.5rem;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+    font-family: var(--font-heading);
+    letter-spacing: 0.1em;
+}
+
+.btn-red:hover {
+    background: white;
+    color: var(--color-red);
+    transform: translateY(-5px);
+}
+
+.btn-outline-red {
+    background: transparent;
+    color: var(--color-red);
+    border: 2px solid var(--color-red);
+    font-weight: 900;
+    padding: 1rem 2.5rem;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: 0.3s;
+    font-family: var(--font-heading);
+    letter-spacing: 0.1em;
+}
+
+.btn-outline-red:hover {
+    background: var(--color-red);
+    color: white;
+}
+
+.btn.compact {
+    padding: 0.8rem 1.5rem;
+    font-size: 0.8rem;
+}
+
+.btn-outline {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: white;
+    padding: 1rem 2rem;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-outline:hover {
+    border-color: white;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* ==================== HERO SECTION ==================== */
+/* Note: SpotLightBanner is handled in its own CSS file now */
+
+/* ==================== PHILOSOPHY ==================== */
+.section {
+    padding: 4.5rem 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.philosophy-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+.section-heading {
+    font-size: 4rem;
+    font-family: var(--font-heading);
+    line-height: 0.9;
+    color: white;
+}
+
+.philosophy .big-text {
+    font-family: var(--font-heading);
+    font-size: 2.5rem;
+    font-weight: 900;
+    line-height: 1.2;
+    color: white;
+    margin-bottom: 3rem;
+    font-style: italic;
+}
+
+.link-arrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    color: var(--color-red);
+    font-weight: 900;
+    text-decoration: none;
+    font-family: var(--font-heading);
+    letter-spacing: 0.1em;
+}
+
+/* ==================== ARCHIVES (Horizontal Scroll) ==================== */
+.archives {
+    padding: 6rem 0;
+    overflow: hidden;
+    cursor: none !important;
+}
+
+.section-header-centered {
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+.subtitle {
+    display: block;
+    font-size: 0.9rem;
+    letter-spacing: 0.3em;
+    color: var(--color-red);
+    margin-bottom: 1rem;
+    font-weight: 700;
+}
+
+.title {
+    font-size: 4rem;
+    font-family: var(--font-heading);
+    color: white;
+    text-transform: uppercase;
+    line-height: 0.9;
+}
+
+.archive-card {
+    position: relative;
+    transition: transform 0.3s;
+}
+
+.card-inner {
+    position: relative;
+}
+
+.archive-img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    filter: grayscale(100%);
+    transition: 0.5s;
+}
+
+.archive-card:hover .archive-img {
+    filter: grayscale(0%);
+}
+
+.archive-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1rem;
+}
+
+.archive-name {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+}
+
+.archive-year {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    color: white;
+    font-weight: 900;
+    z-index: 2;
+    text-shadow: 0 0 10px black;
+}
+
+.custom-nav-cursor {
+    position: fixed;
+    width: 80px;
+    height: 80px;
+    border: 2px solid var(--color-red);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: translate(-50%, -50%);
+    opacity: 0;
+}
+
+.cursor-circle-inner {
+    width: 8px;
+    height: 8px;
+    background: var(--color-red);
+    border-radius: 50%;
+}
+
+/* ==================== HERITAGE ==================== */
+.heritage-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+.h-img-box {
+    position: relative;
+    overflow: hidden;
+    height: 600px;
+}
+
+.parallax-img {
+    width: 100%;
+    height: 120%;
+    object-fit: cover;
+}
+
+.h-content .title {
+    margin-bottom: 2rem;
+}
+
+.h-content p {
+    color: #ccc;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+    max-width: 500px;
+}
+
+/* ==================== CRAFTSMANSHIP ==================== */
+.craft-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+}
+
+.feature-list {
+    margin-top: 4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+}
+
+.feature-item h4 {
+    color: var(--color-red);
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+    font-family: var(--font-heading);
+    letter-spacing: 0.05em;
+}
+
+.feature-item p {
+    color: #aaa;
+}
+
+.craft-visual {
+    position: relative;
+    overflow: hidden;
+}
+
+.zoom-img {
+    width: 100%;
+    transition: transform 0.1s;
+}
+
+.floating-label {
+    position: absolute;
+    bottom: 2rem;
+    right: 2rem;
+    background: rgba(0, 0, 0, 0.8);
+    padding: 0.5rem 1rem;
+    font-size: 0.8rem;
+    border: 1px solid var(--color-red);
+}
+
+/* ==================== SHOWCASE ==================== */
+.sh-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 2.5rem;
+}
+
+.sh-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+/* ==================== TECH ==================== */
+.tech-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-top: 4rem;
+}
+
+.tech-item {
+    padding: 3rem;
+    text-align: center;
+    transition: transform 0.3s;
+}
+
+.tech-item:hover {
+    transform: translateY(-10px);
+}
+
+.t-icon {
+    font-size: 3rem;
+    color: var(--color-red);
+    margin-bottom: 1.5rem;
+}
+
+.tech-item h3 {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.tech-item p {
+    color: #ccc;
+}
+
+/* ==================== LIFESTYLE ==================== */
+.full-v-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 2rem;
+    height: 100vh;
+}
+
+.v-card {
+    position: relative;
+    height: 100%;
+    overflow: hidden;
+}
+
+.v-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.7);
+    transition: filter 0.3s;
+}
+
+.v-card:hover img {
+    filter: brightness(0.9);
+}
+
+.v-content {
+    position: absolute;
+    bottom: 4rem;
+    left: 4rem;
+    z-index: 2;
+}
+
+.v-title {
+    font-size: 5rem;
+    line-height: 0.8;
+    margin: 1rem 0 2rem;
+    font-family: var(--font-heading);
+}
+
+.v-column {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.v-content.mini h3 {
+    font-size: 2rem;
+    font-family: var(--font-heading);
+}
+
+/* ==================== FLIGHT LAB ==================== */
+.flight-lab {
+    position: relative;
+    height: 100vh;
+    background: #000;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.lab-title-bg {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    text-align: center;
+    font-size: 20vw;
+    font-family: var(--font-heading);
+    color: rgba(255, 255, 255, 0.2);
+    z-index: 1;
+    pointer-events: none;
+}
+
+.lab-shoe-blueprint {
+    position: relative;
+    z-index: 2;
+    transform-style: preserve-3d;
+}
+
+.lab-specs {
+    position: absolute;
+    right: 10%;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    z-index: 3;
+}
+
+.lab-spec-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: rgba(0, 0, 0, 0.6);
+    padding: 1rem;
+    border-left: 3px solid var(--color-red);
+}
+
+.lab-spec-card .spec-icon {
+    font-size: 1.8rem;
+    color: var(--color-red);
+    flex-shrink: 0;
+}
+
+.lab-spec-card .spec-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.lab-spec-card .spec-info h4 {
+    font-size: 1rem;
+    font-weight: 800;
+    color: white;
+    margin: 0;
+    letter-spacing: 0.05em;
+    font-family: var(--font-heading);
+}
+
+.lab-spec-card .spec-info p {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.6);
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+/* ==================== GALLERY ==================== */
+.section-large {
+    height: 80vh;
+    position: relative;
+}
+
+.gallery-full {
+    height: 100%;
+}
+
+.gallery-full img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.gallery-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.g-title {
+    font-size: 10vw;
+    font-family: var(--font-heading);
+    color: rgba(255, 255, 255, 0.1);
+    -webkit-text-stroke: 2px white;
+}
+
+/* ==================== REVIEWS ==================== */
+.review-box {
+    text-align: center;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.quote {
+    font-size: 2rem;
+    font-family: var(--font-heading);
+    margin-bottom: 2rem;
+    line-height: 1.4;
+}
+
+.author {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.author img {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+}
+
+.author .name {
+    display: block;
+    font-weight: 800;
+    color: var(--color-red);
+}
+
+.author .role {
+    font-size: 0.8rem;
+    color: #888;
+}
+
+/* ==================== MEMBER PORTAL ==================== */
+.member-portal {
+    text-align: center;
+    background: linear-gradient(to top, #1a0000, black);
+}
+
+.portal-box {
+    display: inline-flex;
+    align-items: center;
+    gap: 4rem;
+    text-align: left;
+    padding: 4rem 6rem;
+}
+
+.portal-content {
+    max-width: 400px;
+}
+
+.portal-btns {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.floating-shoe-small {
+    width: 300px;
+    transform: rotate(-20deg);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+
+    .philosophy-grid,
+    .heritage-grid,
+    .craft-grid,
+    .full-v-grid,
+    .tech-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .full-v-grid {
+        height: auto;
+    }
+
+    .v-card {
+        height: 400px;
+    }
+
+    .portal-box {
+        flex-direction: column;
+        padding: 2rem;
+    }
+
+    /* FLIGHT LAB - RESPONSIVE (Tablet/Mobile) */
+    .flight-lab {
+        height: auto;
+        min-height: auto;
+        padding: 4rem 0;
+        flex-direction: column;
+        justify-content: center;
+        display: flex;
+    }
+
+    .lab-container {
+        width: 100%;
+        max-width: 100%;
+        padding: 0 1rem;
+    }
+
+    .lab-visual-area {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+        gap: 2rem;
+    }
+
+    .lab-shoe-blueprint {
+        width: 100%;
+        max-width: 300px;
+        margin: 0 auto;
+        transform: none !important;
+    }
+
+    .lab-shoe-blueprint img {
+        width: 100%;
+        height: auto;
+        max-height: 250px;
+        object-fit: contain;
+    }
+
+    .lab-specs {
+        position: relative;
+        transform: none;
+        left: auto;
+        right: auto;
+        top: auto;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .lab-spec-card {
+        width: 100%;
+        max-width: 320px;
+        background: rgba(0, 0, 0, 0.7);
+        backdrop-filter: blur(10px);
+        border-left: 3px solid var(--color-red);
+        padding: 1rem 1.5rem;
+    }
+
+    .lab-spec-card .spec-icon {
+        font-size: 1.5rem;
+        color: var(--color-red);
+    }
+
+    .lab-spec-card .spec-info h4 {
+        font-size: 0.9rem;
+        font-weight: 800;
+        color: white;
+        margin: 0;
+    }
+
+    .lab-spec-card .spec-info p {
+        font-size: 0.75rem;
+        color: rgba(255, 255, 255, 0.6);
+        margin: 0;
+    }
+
+    .lab-title-bg {
+        font-size: 20vw;
+        width: 100%;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        opacity: 0.1;
+    }
+
+    .lab-grid {
+        display: none;
+    }
+}
+
+@media (max-width: 768px) {
+
+    /* Reduce global section padding */
+    .section,
+    .archives {
+        padding: 4rem 1rem;
+    }
+
+    /* Typography adjustments */
+    .section-heading,
+    .title {
+        font-size: 2.5rem;
+    }
+
+    .philosophy .big-text {
+        font-size: 1.5rem;
+    }
+
+    /* Philosophy Section */
+    .philosophy-grid {
+        gap: 3rem;
+    }
+
+    /* Heritage & Height Adjustments */
+    .h-img-box {
+        height: 400px;
+    }
+
+    .h-content p {
+        font-size: 1rem;
+    }
+
+    /* FLIGHT LAB - Mobile (768px) */
+    .flight-lab {
+        height: auto;
+        min-height: auto;
+        padding: 4rem 1rem;
+    }
+
+    .lab-title-bg {
+        font-size: 18vw;
+        opacity: 0.15;
+    }
+
+    .lab-shoe-blueprint {
+        max-width: 280px;
+        margin-bottom: 2rem;
+    }
+
+    .lab-shoe-blueprint img {
+        width: 100%;
+        height: auto;
+        object-fit: contain;
+    }
+
+    .lab-specs {
+        gap: 1rem;
+        padding: 0 1rem;
+    }
+
+    .lab-spec-card {
+        flex: 1 1 100%;
+        min-width: unset;
+        padding: 0.8rem 1rem;
+        font-size: 0.9rem;
+    }
+
+    .lab-spec-card .spec-icon {
+        font-size: 1.2rem;
+    }
+
+    .lab-spec-card h4 {
+        font-size: 0.85rem;
+    }
+
+    .lab-spec-card p {
+        font-size: 0.75rem;
+    }
+
+    /* Lifestyle Section */
+    .full-v-grid {
+        height: auto;
+    }
+
+    .v-card {
+        height: 300px;
+    }
+
+    .v-title {
+        font-size: 3rem;
+    }
+
+    .v-content {
+        bottom: 2rem;
+        left: 2rem;
+    }
+
+    /* Tech & Reviews */
+    .tech-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .review-box {
+        padding: 0 1rem;
+    }
+
+    .quote {
+        font-size: 1.2rem;
+    }
+
+    /* Gallery */
+    .section-large {
+        height: 50vh;
+    }
+
+    /* Member Portal */
+    .portal-box {
+        padding: 2rem 1rem;
+        gap: 2rem;
+    }
+
+    .floating-shoe-small {
+        width: 200px;
+    }
+}

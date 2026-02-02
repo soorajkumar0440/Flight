@@ -1,0 +1,321 @@
+/* ==================== SPOTLIGHT ELITE BANNER ==================== */
+.spotlight-elite-banner {
+    position: relative;
+    width: 100%;
+    height: 90vh;
+    background: #000000;
+    overflow: hidden;
+    cursor: none;
+    display: flex;
+    align-items: center;
+    font-family: 'Anton', sans-serif;
+}
+
+.elite-bg-black-hole {
+    position: absolute;
+    inset: 0;
+    background: #000;
+    z-index: 1;
+}
+
+.elite-content-reveal {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    padding: 0 5vw;
+    background: #050505;
+    transition: opacity 0.3s ease;
+}
+
+.elite-bg-grid {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle at 2px 2px, rgba(255, 255, 255, 0.05) 1px, transparent 0);
+    background-size: 40px 40px;
+}
+
+.elite-container {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 6rem;
+    width: 100%;
+    max-width: 1600px;
+    margin: 0 auto;
+    position: relative;
+}
+
+/* Visual Side */
+.elite-main-frame {
+    position: relative;
+    width: 100%;
+    height: 60vh;
+    /* Reduced from 70vh */
+    overflow: hidden;
+    clip-path: polygon(0 0, 100% 0, 90% 100%, 0% 100%);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.elite-main-img {
+    width: 100%;
+    height: 120%;
+    object-fit: cover;
+    filter: brightness(1) contrast(1.1);
+    transition: transform 0.6s ease;
+}
+
+/* Content Side */
+.elite-title {
+    font-size: clamp(3rem, 6vw, 6rem);
+    line-height: 0.9;
+    margin-bottom: 2rem;
+    color: white;
+}
+
+.elite-outline {
+    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.5);
+    color: transparent;
+    transition: 0.4s;
+}
+
+.elite-title:hover .elite-outline {
+    color: var(--color-red);
+    -webkit-text-stroke: 1px var(--color-red);
+}
+
+.elite-tag {
+    font-size: 0.8rem;
+    letter-spacing: 0.4em;
+    color: var(--color-red);
+    margin-bottom: 1.5rem;
+    display: block;
+    font-weight: 800;
+}
+
+.elite-divider {
+    width: 60px;
+    height: 2px;
+    background: var(--color-red);
+    margin-bottom: 2rem;
+}
+
+.elite-desc {
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.6);
+    line-height: 1.6;
+    max-width: 400px;
+    margin-bottom: 3rem;
+}
+
+.elite-explore-btn {
+    background: transparent;
+    border: none;
+    color: rgb(247, 28, 28);
+    font-family: var(--font-heading);
+    font-size: 0.9rem;
+    letter-spacing: 0.2em;
+    padding-bottom: 10px;
+    cursor: pointer;
+    position: relative;
+    font-weight: 500;
+}
+
+.btn-line {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 40px;
+    height: 2px;
+    background: white;
+    transition: width 0.4s ease;
+}
+
+.elite-explore-btn:hover .btn-line {
+    width: 100%;
+}
+
+.elite-detail-frame {
+    position: absolute;
+    bottom: -5%;
+    right: 0;
+    width: 250px;
+    height: 350px;
+    overflow: hidden;
+    border: 1px solid var(--color-red);
+    box-shadow: 0 40px 80px rgba(0, 0, 0, 0.6);
+}
+
+.elite-detail-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(1.1) contrast(1.1);
+}
+
+.elite-detail-badge {
+    position: absolute;
+    top: 30px;
+    right: -30px;
+    background: var(--color-red);
+    color: white;
+    font-size: 0.6rem;
+    font-weight: 900;
+    padding: 5px 32px;
+    transform: rotate(45deg);
+    box-shadow: 0 0 15px rgba(255, 34, 34, 0.5);
+}
+
+/* Silver Microscope Lens */
+.microscope-lens-silver {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 10;
+    opacity: 0;
+    transition: opacity 0.2s ease-out;
+}
+
+.microscope-lens-silver.active {
+    opacity: 1;
+}
+
+.microscope-lens-silver::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 2px solid var(--color-red);
+    box-shadow: 0 0 20px rgba(255, 34, 34, 0.5), inset 0 0 20px rgba(255, 34, 34, 0.2);
+    animation: pulse-silver 2s infinite ease-in-out;
+}
+
+.lens-inner-ring-silver {
+    position: absolute;
+    inset: 15%;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    animation: rotate-silver 10s linear infinite;
+}
+
+.lens-inner-ring-silver::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 4px;
+    height: 4px;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 0 10px white;
+}
+
+.lens-crosshair-silver {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.lens-crosshair-silver.horizontal {
+    width: 100%;
+    height: 1px;
+    top: 50%;
+}
+
+.lens-crosshair-silver.vertical {
+    width: 1px;
+    height: 100%;
+    left: 50%;
+}
+
+@keyframes pulse-silver {
+
+    0%,
+    100% {
+        transform: scale(1);
+        opacity: 0.8;
+    }
+
+    50% {
+        transform: scale(1.05);
+        opacity: 1;
+    }
+}
+
+@keyframes rotate-silver {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.elite-scroll-indicator {
+    position: absolute;
+    bottom: 3rem;
+    right: 5vw;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    opacity: 0.4;
+    z-index: 3;
+}
+
+.scroll-line {
+    width: 40px;
+    height: 1px;
+    background: white;
+}
+
+.scroll-text {
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    color: white;
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+    .elite-container {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        padding: 2rem;
+    }
+
+    .elite-title {
+        font-size: 2.8rem;
+        text-align: center;
+    }
+
+    .elite-desc {
+        text-align: center;
+        margin: 0 auto 2rem;
+    }
+
+    .elite-main-frame {
+        height: 40vh;
+        clip-path: none;
+        /* simpler on mobile */
+    }
+
+    .elite-content-reveal {
+        padding: 2rem;
+        justify-content: center;
+        mask-image: none !important;
+        -webkit-mask-image: none !important;
+    }
+
+    .elite-detail-frame,
+    .microscope-lens-silver,
+    .elite-scroll-indicator {
+        display: none;
+    }
+
+    .spotlight-elite-banner {
+        height: auto;
+        min-height: 100vh;
+        padding: 4rem 0;
+        cursor: default;
+    }
+
+    .elite-bg-black-hole {
+        display: none;
+    }
+}

@@ -1,0 +1,179 @@
+/* ==================== SHOP ROLLING HERO ==================== */
+.shop-rolling-hero {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    background: #000;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-visual-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+}
+
+.hero-main-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.4) contrast(1.1);
+    transform: scale(1.05);
+}
+
+.hero-overlay-dark {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at center, transparent 0%, rgba(0, 0, 0, 0.85) 100%);
+}
+
+.rolling-container {
+    position: relative;
+    z-index: 5;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+}
+
+.tube {
+    position: relative;
+    width: 100%;
+    height: 25vw;
+}
+
+.rolling-line {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: 11vw;
+    font-weight: 950;
+    text-transform: uppercase;
+    font-style: italic;
+    white-space: nowrap;
+    line-height: 1;
+    letter-spacing: -0.5vw;
+    color: white;
+}
+
+.char {
+    display: inline-block;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+/* Static Content Overlay */
+.hero-static-content {
+    margin-top: 5rem;
+    text-align: center;
+}
+
+.hero-mini-desc {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.5);
+    letter-spacing: 0.4em;
+    font-weight: 800;
+    margin-bottom: 2rem;
+}
+
+.shop-hero-badge {
+    display: inline-block;
+    padding: 0.8rem 2rem;
+    background: var(--color-red);
+    color: white;
+    font-size: 0.7rem;
+    font-weight: 950;
+    letter-spacing: 0.3em;
+    border-radius: 4px;
+    box-shadow: 0 0 30px rgba(255, 34, 34, 0.3);
+}
+
+/* Scroll Hint */
+.scroll-hint {
+    position: absolute;
+    bottom: 4rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    z-index: 10;
+}
+
+.mouse {
+    width: 20px;
+    height: 35px;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    position: relative;
+}
+
+.mouse::after {
+    content: '';
+    position: absolute;
+    top: 5px;
+    left: 50%;
+    width: 4px;
+    height: 8px;
+    background: var(--color-red);
+    border-radius: 2px;
+    transform: translateX(-50%);
+    animation: mouse-scroll 2s infinite ease-in-out;
+}
+
+@keyframes mouse-scroll {
+    0% {
+        top: 5px;
+        opacity: 1;
+    }
+
+    100% {
+        top: 25px;
+        opacity: 0;
+    }
+}
+
+.scroll-hint span {
+    font-size: 0.6rem;
+    font-weight: 900;
+    letter-spacing: 0.4em;
+    color: rgba(255, 255, 255, 0.3);
+}
+
+/* Mobile Adjustments */
+@media (max-width: 768px) {
+    .rolling-line {
+        font-size: 18vw;
+        letter-spacing: -0.2vw;
+    }
+
+    .hero-mini-desc {
+        font-size: 0.7rem;
+        padding: 0 2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .rolling-line {
+        font-size: 22vw;
+    }
+
+    .shop-hero-badge {
+        padding: 0.6rem 1.5rem;
+        font-size: 0.6rem;
+    }
+
+    .hero-static-content {
+        margin-top: 3rem;
+    }
+}

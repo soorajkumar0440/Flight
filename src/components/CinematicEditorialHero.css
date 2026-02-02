@@ -1,0 +1,295 @@
+.ce-hero {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    background: #000;
+    overflow: hidden;
+    color: white;
+    display: flex;
+    align-items: center;
+    font-family: 'Inter', sans-serif;
+}
+
+.ce-noise {
+    position: absolute;
+    inset: 0;
+    background: url('https://grainy-gradients.vercel.app/noise.svg');
+    opacity: 0.15;
+    pointer-events: none;
+    z-index: 10;
+}
+
+/* Layer 1: Background Typography */
+.ce-bg-text-layer {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.ce-bg-word {
+    font-size: 25vw;
+    font-weight: 950;
+    line-height: 0.8;
+    margin: 0;
+    font-family: var(--font-heading);
+    text-transform: uppercase;
+}
+
+.ce-bg-word.outline {
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.1);
+}
+
+.ce-bg-word.offset {
+    transform: translateX(10vw);
+}
+
+/* Container & Grid */
+.ce-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    width: 100%;
+    padding: 0 5vw;
+    position: relative;
+    z-index: 5;
+}
+
+.ce-main-grid {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    align-items: center;
+    gap: 4rem;
+}
+
+/* Left Column */
+.ce-meta {
+    display: flex;
+    gap: 2rem;
+    margin-bottom: 2.5rem;
+}
+
+.ce-meta-tag {
+    font-size: 0.7rem;
+    font-weight: 900;
+    letter-spacing: 0.3rem;
+    color: rgba(255, 255, 255, 0.4);
+    position: relative;
+    padding-left: 1rem;
+}
+
+.ce-meta-tag::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 4px;
+    height: 1px;
+    background: var(--color-red);
+}
+
+.ce-title-wrap {
+    perspective: 1000px;
+}
+
+.ce-title {
+    font-size: clamp(4rem, 8vw, 10rem);
+    font-weight: 950;
+    line-height: 0.85;
+    text-transform: uppercase;
+    margin: 0 0 3rem 0;
+    font-family: var(--font-heading);
+    letter-spacing: -0.04em;
+}
+
+.ce-char {
+    display: inline-block;
+}
+
+.ce-cta-box {
+    max-width: 400px;
+}
+
+.ce-description {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.6);
+    margin-bottom: 3rem;
+    font-weight: 300;
+}
+
+.ce-main-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.2rem 3.5rem;
+    background: white;
+    color: black;
+    text-decoration: none;
+    font-weight: 950;
+    font-size: 0.85rem;
+    letter-spacing: 0.2rem;
+    transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.ce-main-btn:hover {
+    background: var(--color-red);
+    color: white;
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 15px 40px rgba(255, 34, 34, 0.3);
+}
+
+/* Right Column: Shoe */
+.ce-shoe-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.ce-shoe-img {
+    width: 110%;
+    height: auto;
+    filter: drop-shadow(0 50px 100px rgba(0, 0, 0, 0.7));
+    position: relative;
+    z-index: 10;
+}
+
+.ce-shoe-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 80%;
+    height: 60%;
+    background: radial-gradient(circle, rgba(255, 34, 34, 0.2) 0%, transparent 70%);
+    z-index: 1;
+    filter: blur(50px);
+}
+
+.ce-marker {
+    position: absolute;
+    font-size: 0.6rem;
+    font-weight: 800;
+    letter-spacing: 0.4rem;
+    color: rgba(255, 255, 255, 0.3);
+    text-transform: uppercase;
+    z-index: 11;
+}
+
+.ce-marker.m-top {
+    top: -2rem;
+    left: 10%;
+}
+
+.ce-marker.m-bottom {
+    bottom: 0;
+    right: 10%;
+}
+
+/* Layer 3: Foreground Labels */
+.ce-foreground-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 20;
+}
+
+.ce-fg-label {
+    position: absolute;
+    font-size: 0.6rem;
+    font-weight: 950;
+    letter-spacing: 0.6rem;
+    color: white;
+    text-transform: uppercase;
+}
+
+.ce-fg-label.top {
+    top: 4rem;
+    right: 0;
+    transform: rotate(90deg);
+    transform-origin: right;
+}
+
+.ce-fg-label.bottom {
+    bottom: 10rem;
+    left: -2rem;
+    transform: rotate(-90deg);
+    transform-origin: left;
+}
+
+/* Scroll Hint */
+.ce-scroll-hint {
+    position: absolute;
+    bottom: 3rem;
+    right: 5vw;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    color: rgba(255, 255, 255, 0.4);
+}
+
+.ce-scroll-hint svg {
+    font-size: 1.5rem;
+    animation: bounce 2s infinite ease-in-out;
+}
+
+.ce-scroll-hint span {
+    font-size: 0.6rem;
+    font-weight: 950;
+    letter-spacing: 0.5rem;
+    writing-mode: vertical-rl;
+}
+
+@keyframes bounce {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(10px);
+    }
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .ce-main-grid {
+        grid-template-columns: 1fr;
+        padding-top: 8rem;
+    }
+
+    .ce-left-col {
+        order: 2;
+        text-align: center;
+    }
+
+    .ce-title {
+        font-size: 12vw;
+        margin-bottom: 2rem;
+    }
+
+    .ce-cta-box {
+        margin: 0 auto;
+        max-width: 500px;
+    }
+
+    .ce-meta {
+        justify-content: center;
+    }
+
+    .ce-shoe-img {
+        width: 100%;
+        margin-bottom: 3rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .ce-bg-word {
+        font-size: 35vw;
+    }
+}
